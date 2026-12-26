@@ -63,3 +63,15 @@ test. `REGION` defaults to `me-central1`. Cloud SQL costs money while it exists.
 gcloud run services delete payment-events --region=me-central1
 gcloud sql instances delete payment-events-db
 ```
+
+## Fallback: deploy to Render
+
+Google Cloud Run is the intended host. `render.yaml` describes the same service on Render, for when a
+Google Cloud account is not available. It has not been deployed yet.
+
+1. In the Render dashboard, choose **New > Blueprint** and select this repository.
+2. Enter `WEBHOOK_SECRET` when asked, check the price, and apply.
+3. Run `./scripts/smoke.sh https://<service address>`.
+
+The web service is on a paid plan. The free database expires 30 days after it is created. To stop
+paying, delete both in the dashboard.
