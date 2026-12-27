@@ -10,7 +10,9 @@
   - a database failure followed by the provider's retry;
   - several instances starting together.
 - **The compiled service**, with production dependencies only, passed `scripts/smoke.sh` on a laptop.
-- **The deployed service**: TODO after deploying.
+- **The deployed service** on Render passed `scripts/smoke.sh` and 13 more checks over HTTPS: paid, failed,
+  partial and full refunds, a duplicate, reverse order, 20 simultaneous requests and invalid requests.
+- **Not checked:** `scripts/deploy.sh` has never been run, because there was no Google Cloud account to run it.
 
 ## One thing the AI agent got wrong
 
@@ -31,13 +33,19 @@ failed. The fix was to set `lib` to ES2024, which Node 22 supports.
 
 ## How it is deployed
 
-`scripts/deploy.sh` builds the `Dockerfile` with Cloud Build and deploys to Cloud Run, with Cloud SQL for
-PostgreSQL and both settings in Secret Manager.
+**It runs on Render, not on Cloud Run as the task asks:** https://payment-events.onrender.com
 
-Region: `me-central1` (Doha), close to customers in Saudi Arabia, with the database in the same region.
-`me-central2` (Dammam) would keep the data in the Kingdom, but access to it is restricted.
+Google requires customers with a Saudi billing address to buy through its reseller, CNTXT, which now opens
+new accounts manually. I requested an account and had no reply in time. `render.yaml` builds the same
+`Dockerfile` and creates the PostgreSQL database.
 
-TODO: service address, and confirm the region after deploying.
+- **Region:** Frankfurt, for both the service and the database, so queries stay local.
+- **Limit:** it is on the free plan, which sleeps when idle. The first request after a quiet period is slow
+  and can time out. A real webhook receiver should not run this way.
+
+For Cloud Run, `scripts/deploy.sh` is written to build with Cloud Build and use Cloud SQL and Secret Manager.
+Its region is `me-central1` (Doha), close to customers in Saudi Arabia. `me-central2` (Dammam) would keep
+the data in the Kingdom, but access to it is restricted.
 
 ## AI tools used
 

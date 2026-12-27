@@ -67,7 +67,7 @@ gcloud sql instances delete payment-events-db
 ## Fallback: deploy to Render
 
 Google Cloud Run is the intended host. `render.yaml` describes the same service on Render, for when a
-Google Cloud account is not available. It has not been deployed yet.
+Google Cloud account is not available. It currently runs there: https://payment-events.onrender.com
 
 1. In the Render dashboard, choose **New > Blueprint** and select this repository.
 2. Enter `WEBHOOK_SECRET` when asked, and apply.
