@@ -5,7 +5,7 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     region: frankfurt
-    plan: starter # The free plan sleeps when idle, and a webhook would time out while it wakes.
+    plan: free # Sleeps when idle, so the first request after a quiet period is slow or can time out.
     envVars:
       - key: DATABASE_URL
         fromDatabase:

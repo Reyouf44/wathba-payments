@@ -70,8 +70,9 @@ Google Cloud Run is the intended host. `render.yaml` describes the same service 
 Google Cloud account is not available. It has not been deployed yet.
 
 1. In the Render dashboard, choose **New > Blueprint** and select this repository.
-2. Enter `WEBHOOK_SECRET` when asked, check the price, and apply.
+2. Enter `WEBHOOK_SECRET` when asked, and apply.
 3. Run `./scripts/smoke.sh https://<service address>`.
 
-The web service is on a paid plan. The free database expires 30 days after it is created. To stop
-paying, delete both in the dashboard.
+Both are on free plans. The web service sleeps when idle, so the first request after a quiet period is
+slow and can time out; a real webhook receiver should use a paid plan. The database expires 30 days
+after it is created.
